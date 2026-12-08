@@ -24,6 +24,11 @@ if (TEXT.length < 1 || TEXT.length > 1000) {
 const outPath = path.join(outDir, 'entry.txt');
 fs.writeFileSync(outPath, TEXT, 'utf8');
 
+const roundTrip = fs.readFileSync(outPath, 'utf8');
+if (roundTrip !== TEXT) {
+  throw new Error('entry.txt round-trip mismatch');
+}
+
 const buf = fs.readFileSync(outPath);
 for (let i = 0; i < buf.length; i++) {
   const b = buf[i];
